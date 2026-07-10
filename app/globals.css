@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 방향: Apple 스타일 — 큰 타이포, 넉넉한 여백, 절제된 컬러(대부분 흑백 톤),
+ * 강조색은 좁은 영역(아이콘·포인트·풀블리드 섹션)에만 크게 씀.
+ */
+@theme {
+  --color-ink: #0a0a0c;
+  --color-ink-800: #1d1d1f;
+  --color-ink-600: #424245;
+  --color-ink-400: #86868b;
+  --color-ink-200: #d2d2d7;
+  --color-ink-100: #e8e8ed;
+  --color-ink-50: #f5f5f7;
+
+  --color-brand-navy-950: #050e1f;
+  --color-brand-navy-900: #0a1a33;
+  --color-brand-navy-800: #0f2a52;
+  --color-brand-navy-700: #16407a;
+  --color-brand-navy-600: #1f5296;
+  --color-brand-mint-500: #14b8a6;
+  --color-brand-mint-100: #d7f5f0;
+  --color-brand-purple-500: #7c6fef;
+  --color-brand-purple-100: #e6e2fd;
+  --color-brand-sky-500: #38bdf8;
+  --color-brand-sky-100: #dff4fe;
+  --color-brand-amber-500: #f2a71b;
+  --color-brand-amber-100: #fdefd4;
+  --color-brand-coral-500: #ff6b57;
+  --color-brand-coral-100: #ffe3de;
+  --color-bg-page: #ffffff;
+  --color-bg-card: #ffffff;
+
+  --font-sans: var(--font-noto-kr), "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 2rem + 3.2vw, 5.5rem);
+  --text-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+}
+
+:root {
+  --background: var(--color-bg-page);
+  --foreground: var(--color-ink);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .container-page {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .container-narrow {
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .text-display {
+    font-size: var(--text-display);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .text-h1 {
+    font-size: var(--text-h1);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-weight: 800;
+  }
+  .text-h2 {
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+  }
+  .text-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    font-weight: 700;
+  }
+}
